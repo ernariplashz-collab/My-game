@@ -6,7 +6,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip project
-        run: unzip -o AkCL63_Project_AND_HTML.zip -d project
+        run: unzip -o "*web*.zip" -d project
+      - name: Change Icon
+        run: |
+          if [ -f "icon.png" ]; then
+            find project -type f \( -name "ic_launcher.png" -o -name "ic_launcher_round.png" \) -exec cp icon.png {} +
+            find project -path "*/mipmap-anydpi-v26/*.xml" -delete
+          fi
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
